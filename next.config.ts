@@ -1,6 +1,7 @@
-import type { NextConfig } from "next";
+import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  allowedDevOrigins: ["nonclaimable-ariyah-unblissfully.ngrok-free.dev"],
   /* config options here */
 };
 
