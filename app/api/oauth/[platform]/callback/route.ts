@@ -9,7 +9,7 @@ import { encrypt } from "@/lib/oauth/encryption";
 
 export async function GET(
   req: NextRequest,
-  { params }: { params: { platform: string } }
+  { params }: { params: Promise<{ platform: string }> }
 ) {
   const { platform } = await params;
   const searchParams = req.nextUrl.searchParams;

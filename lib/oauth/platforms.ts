@@ -29,8 +29,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
       "instagram_business_manage_comments",
       "pages_show_list",
     ],
-    clientId: instagramGraphClientId as string,
-    clientSecret: instagramGraphClientSecret as string,
+    clientId: instagramGraphClientId!,
+    clientSecret: instagramGraphClientSecret!,
   },
   youtube: {
     id: "youtube",
@@ -39,8 +39,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://oauth2.googleapis.com/token",
     userUrl: "https://www.googleapis.com/oauth2/v2/userinfo",
     scopes: ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly", "openid", "profile", "email"],
-    clientId: env.YOUTUBE_CLIENT_ID,
-    clientSecret: env.YOUTUBE_CLIENT_SECRET,
+    clientId: env.YOUTUBE_CLIENT_ID!,
+    clientSecret: env.YOUTUBE_CLIENT_SECRET!,
   },
   tiktok: {
     id: "tiktok",
@@ -49,8 +49,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://open.tiktokapis.com/v2/oauth/token/",
     userUrl: "https://open.tiktokapis.com/v2/user/info/",
     scopes: ["user.info.basic", "video.upload", "video.publish"],
-    clientId: env.TIKTOK_CLIENT_ID,
-    clientSecret: env.TIKTOK_CLIENT_SECRET,
+    clientId: env.TIKTOK_CLIENT_ID!,
+    clientSecret: env.TIKTOK_CLIENT_SECRET!,
   },
   facebook: {
     id: "facebook",
@@ -59,8 +59,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://graph.facebook.com/v21.0/oauth/access_token",
     userUrl: "https://graph.facebook.com/me?fields=id,name,picture",
     scopes: ["pages_manage_posts", "pages_read_engagement", "public_profile"],
-    clientId: env.FACEBOOK_CLIENT_ID,
-    clientSecret: env.FACEBOOK_CLIENT_SECRET,
+    clientId: env.FACEBOOK_CLIENT_ID!,
+    clientSecret: env.FACEBOOK_CLIENT_SECRET!,
   },
   linkedin: {
     id: "linkedin",
@@ -69,8 +69,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://www.linkedin.com/oauth/v2/accessToken",
     userUrl: "https://api.linkedin.com/v2/userinfo",
     scopes: ["w_member_social", "openid", "profile", "email"],
-    clientId: env.LINKEDIN_CLIENT_ID,
-    clientSecret: env.LINKEDIN_CLIENT_SECRET,
+    clientId: env.LINKEDIN_CLIENT_ID!,
+    clientSecret: env.LINKEDIN_CLIENT_SECRET!,
   },
   pinterest: {
     id: "pinterest",
@@ -79,8 +79,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://api.pinterest.com/v5/oauth/token",
     userUrl: "https://api.pinterest.com/v5/user_account",
     scopes: ["boards:read", "pins:write"],
-    clientId: env.PINTEREST_CLIENT_ID,
-    clientSecret: env.PINTEREST_CLIENT_SECRET,
+    clientId: env.PINTEREST_CLIENT_ID!,
+    clientSecret: env.PINTEREST_CLIENT_SECRET!,
   },
   discord: {
     id: "discord",
@@ -89,8 +89,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://discord.com/api/oauth2/token",
     userUrl: "https://discord.com/api/users/@me",
     scopes: ["identify", "guilds"],
-    clientId: env.DISCORD_CLIENT_ID,
-    clientSecret: env.DISCORD_CLIENT_SECRET,
+    clientId: env.DISCORD_CLIENT_ID!,
+    clientSecret: env.DISCORD_CLIENT_SECRET!,
   },
   twitter: {
     id: "twitter",
@@ -99,8 +99,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://api.twitter.com/2/oauth2/token",
     userUrl: "https://api.twitter.com/2/users/me?user.fields=profile_image_url",
     scopes: ["tweet.read", "tweet.write", "users.read", "offline.access"],
-    clientId: env.TWITTER_CLIENT_ID,
-    clientSecret: env.TWITTER_CLIENT_SECRET,
+    clientId: env.TWITTER_CLIENT_ID!,
+    clientSecret: env.TWITTER_CLIENT_SECRET!,
   },
   slack: {
     id: "slack",
@@ -109,8 +109,8 @@ export const PLATFORMS: Record<string, PlatformConfig> = {
     tokenUrl: "https://slack.com/api/oauth.v2.access",
     userUrl: "https://slack.com/api/users.identity",
     scopes: ["chat:write", "channels:read", "identity.basic"],
-    clientId: env.SLACK_CLIENT_ID,
-    clientSecret: env.SLACK_CLIENT_SECRET,
+    clientId: env.SLACK_CLIENT_ID!,
+    clientSecret: env.SLACK_CLIENT_SECRET!,
   },
 };
 

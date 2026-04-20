@@ -10,7 +10,7 @@ const AUTH_TAG_LENGTH = 16;
  */
 export function encrypt(text: string): string {
   const iv = crypto.randomBytes(IV_LENGTH);
-  const key = Buffer.from(env.ENCRYPTION_SECRET, "hex");
+  const key = Buffer.from(env.ENCRYPTION_SECRET!, "hex");
   
   const cipher = crypto.createCipheriv(ALGORITHM, key, iv);
   
@@ -36,12 +36,12 @@ export function decrypt(encryptedText: string): string {
   const iv = Buffer.from(ivHex, "hex");
   const authTag = Buffer.from(authTagHex, "hex");
   const encryptedData = Buffer.from(encryptedDataHex, "hex");
-  const key = Buffer.from(env.ENCRYPTION_SECRET, "hex");
+  const key = Buffer.from(env.ENCRYPTION_SECRET!, "hex");
   
   const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
   decipher.setAuthTag(authTag);
   
-  let decrypted = decipher.update(encryptedData, "hex", "utf8");
+  let decrypted = decipher.update(encryptedData, undefined, "utf8");
   decrypted += decipher.final("utf8");
   
   return decrypted;

@@ -25,9 +25,9 @@ export const PLAN_LIMITS: Record<Plan, PlanLimits> = {
     csvExportAccess: false,
   },
   pro: {
-    maxConnectedAccounts: 10,
-    maxScheduledPosts: 200,
-    maxAutoReplyRules: 20,
+    maxConnectedAccounts: 5,
+    maxScheduledPosts: 999999,
+    maxAutoReplyRules: 999999,
     aiCaptionAccess: true,
     analyticsAccess: true,
     teamMembers: 5,
@@ -73,8 +73,8 @@ export const PLAN_PRICES: Record<
 > = {
   free: { monthly: 0, annual: 0 },
   pro: {
-    monthly: 29,
-    annual: 19,
+    monthly: 8.99,
+    annual: 8.99,
     checkoutUrl: "https://clerk.social-copilot.app/billing/pro", // Placeholder
   },
   business: {

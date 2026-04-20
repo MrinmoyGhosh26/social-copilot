@@ -2,9 +2,11 @@ import { redirect } from "next/navigation";
 import { auth } from "@clerk/nextjs/server";
 import { and, eq, sql } from "drizzle-orm";
 import { ComposeClient } from "@/components/composer/ComposeClient";
+import type { ConnectedPlatformAccount } from "@/components/composer/types";
 import { db } from "@/lib/db";
 import { connectedAccounts, posts } from "@/lib/db/schema";
 import { getOrCreateDbUser, getUserPlan } from "@/lib/db/user";
+import { isComposerPlatform } from "@/lib/composer/platforms";
 
 export default async function ComposePage() {
   const { userId: clerkId } = await auth();
@@ -26,11 +28,19 @@ export default async function ComposePage() {
       .where(and(eq(posts.userId, user.id), eq(posts.status, "scheduled"))),
   ]);
 
-  const connected = composerAccounts.map((account) => ({
-    id: account.id,
-    platform: account.platform,
-    username: account.platformUsername ?? null,
-  }));
+  const connected = composerAccounts.reduce<ConnectedPlatformAccount[]>(
+    (acc, account) => {
+      if (!isComposerPlatform(account.platform)) return acc;
+
+      acc.push({
+        id: account.id,
+        platform: account.platform,
+        username: account.platformUsername ?? null,
+      });
+      return acc;
+    },
+    []
+  );
 
   return (
     <ComposeClient

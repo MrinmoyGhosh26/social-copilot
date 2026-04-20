@@ -44,7 +44,7 @@ export const FAQ = () => {
             Frequently Asked <span className="text-primary">Questions</span>
           </h2>
           
-          <Accordion type="single" collapsible="true" className="w-full">
+          <Accordion className="w-full">
             {FAQS.map((faq, index) => (
               <AccordionItem key={index} value={`item-${index}`} className="border-border/50">
                 <AccordionTrigger className="text-left text-lg font-semibold hover:text-primary transition-colors">

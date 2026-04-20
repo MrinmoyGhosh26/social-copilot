@@ -20,10 +20,9 @@ export async function canCreateAutoReplyRule(userId: string) {
     where: eq(subscriptions.userId, userId),
   });
 
-  const plan = subscription?.plan || "free";
+  const plan = (subscription?.plan as keyof typeof PLAN_LIMITS) || "free";
   const limit = PLAN_LIMITS[plan].maxAutoReplyRules;
 
-  if (limit === 0) return { canCreate: false, limit, current: 0, plan };
 
   // 2. Count existing rules
   const [result] = await db

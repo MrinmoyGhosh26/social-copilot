@@ -20,6 +20,19 @@ export default async function BillingPage() {
     }
   }
 
+  const subscriptionData = subscription as Record<string, unknown> | null;
+  const rawPeriodEnd =
+    (subscriptionData?.currentPeriodEnd as number | string | undefined) ??
+    (subscriptionData?.current_period_end as number | string | undefined) ??
+    (subscriptionData?.periodEnd as number | string | undefined);
+
+  const parsedPeriodEnd =
+    typeof rawPeriodEnd === "number"
+      ? new Date(rawPeriodEnd * 1000)
+      : typeof rawPeriodEnd === "string"
+        ? new Date(rawPeriodEnd)
+        : null;
+
   return (
     <div className="space-y-6">
       <div>
@@ -32,7 +45,7 @@ export default async function BillingPage() {
         currentPlan={currentPlan}
         subscription={subscription ? {
           status: subscription.status || "active",
-          currentPeriodEnd: subscription.currentPeriodEnd ? new Date(subscription.currentPeriodEnd * 1000) : null
+          currentPeriodEnd: parsedPeriodEnd
         } : null}
         debugData={subscription ? JSON.stringify(subscription) : "No active subscription data found."}
       />

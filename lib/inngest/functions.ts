@@ -1,6 +1,6 @@
 import { inngest } from "@/lib/inngest/client";
 import { db } from "@/lib/db";
-import { posts, postTargets, connectedAccounts, mediaAssets, scheduledJobs, autoReplyRules } from "@/lib/db/schema";
+import { posts, postTargets, connectedAccounts, mediaAssets, scheduledJobs, autoReplyRules, users } from "@/lib/db/schema";
 import { eq, and, isNotNull } from "drizzle-orm";
 import { NonRetriableError } from "inngest";
 import { platformPublishers } from "@/lib/platforms";
@@ -212,9 +212,9 @@ export const publishScheduledPost = inngest.createFunction(
             platformPostId = data.id;
           } else {
             // Fallback to existing publisher stubs logic for anything else
-            const publisher = platformPublishers[target.platform];
+            const publisher = platformPublishers[target.platform as keyof typeof platformPublishers];
             if (!publisher) throw new Error(`No adapter for ${target.platform}`);
-            const res = await publisher.publishPost({ post, mediaAssets: assets, account });
+            const res = await publisher.publishPost({ post: post as any, mediaAssets: assets as any, account });
             if (!res.success) throw new Error(res.error || "Unknown error from adapter");
             platformPostId = res.platformPostId;
           }

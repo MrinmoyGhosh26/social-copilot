@@ -70,7 +70,7 @@ export function PlatformBreakdown({ data }: PlatformBreakdownProps) {
               {data.map((entry, index) => (
                 <Cell 
                   key={`cell-${index}`} 
-                  fill={chartConfig[entry.name as keyof typeof chartConfig]?.color || "hsl(var(--primary))"} 
+                  fill={(chartConfig[entry.name as keyof typeof chartConfig] as any)?.color || "hsl(var(--primary))"} 
                 />
               ))}
             </Pie>
